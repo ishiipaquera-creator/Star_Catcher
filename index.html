@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Star Catcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- Background -->
+      <div id="starfield" class="starfield"></div>
+      <div id="nebula-1" class="nebula" style="background:#a855f7"></div>
+      <div id="nebula-2" class="nebula" style="background:#2563eb"></div>
+      <div id="nebula-3" class="nebula" style="background:#d946ef"></div>
+
+      <!-- HUD -->
+      <div class="hud">
+        <div class="hud-box font-display panel-glow">
+          <div class="hud-label">Score</div>
+          <div id="hud-score" class="hud-value score-glow" style="color:#fde68a">0</div>
+        </div>
+        <div class="hud-box font-display panel-glow">
+          <div class="hud-label">Time</div>
+          <div id="hud-time" class="hud-value timer-glow" style="color:#c084fc">30s</div>
+        </div>
+        <div class="hud-box font-display panel-glow">
+          <div class="hud-label">Best</div>
+          <div id="hud-best" class="hud-value" style="color:#6ee7b7;text-shadow:0 0 10px #34d399">0</div>
+        </div>
+      </div>
+
+      <!-- Game area (stars + floating text are added here by script.js) -->
+      <div id="area" class="area"></div>
+
+      <!-- Idle screen -->
+      <div id="idle-screen" class="screen">
+        <div class="card panel-glow" style="background:rgba(7,9,26,0.9);border:1px solid rgba(168,85,247,0.35)">
+          <div class="star-glow-sm">
+            <svg class="star-float" width="68" height="68" viewBox="0 0 24 24" fill="#facc15">
+              <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+            </svg>
+          </div>
+          <h1 class="font-display title" style="color:#fde68a;text-shadow:0 0 20px #fb923c">Star Catcher</h1>
+          <p class="tagline" style="color:#a78bfa">
+            Catch the <span style="color:#fde68a">golden star</span> for points.<br />
+            Grab the <span style="color:#f472b6">pink star</span> for <span style="color:#6ee7b7">+5 seconds</span>!
+          </p>
+          <button id="btn-play" class="font-display btn-main btn-glow"
+            style="background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff">Play Now</button>
+          <div class="btn-row">
+            <button id="btn-howto" class="font-display btn-sub"
+              style="background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.35)">How to Play</button>
+            <button id="btn-lb-idle" class="font-display btn-sub"
+              style="background:rgba(250,204,21,0.1);color:#fde68a;border:1px solid rgba(250,204,21,0.3)">Leaderboard</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game over screen -->
+      <div id="over-screen" class="screen hidden">
+        <div class="card panel-glow" style="background:rgba(7,9,26,0.92);border:1px solid rgba(168,85,247,0.35)">
+          <h2 class="font-display over-title" style="color:#fde68a;text-shadow:0 0 20px #fb923c">Time's Up!</h2>
+          <div class="score-box" style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25)">
+            <div class="hud-label" style="color:#a78bfa;margin-bottom:0.25rem">Your Score</div>
+            <div id="over-score" class="font-display score-glow final-score" style="color:#fde68a">0</div>
+          </div>
+          <div id="new-high" class="font-display new-high hidden"
+            style="background:rgba(52,211,153,0.15);color:#6ee7b7;border:1px solid rgba(52,211,153,0.3);text-shadow:0 0 10px #10b981">
+            New High Score! 🏆
+          </div>
+          <div class="stat-row">
+            <span style="color:#a78bfa;font-weight:600">Stars per second</span>
+            <span id="over-sps" style="color:#e8eeff;font-weight:700">0.0</span>
+          </div>
+          <button id="btn-again" class="font-display btn-main btn-glow"
+            style="background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff">Play Again</button>
+          <button id="btn-lb-over" class="font-display btn-sub btn-full"
+            style="background:rgba(250,204,21,0.1);color:#fde68a;border:1px solid rgba(250,204,21,0.3)">View Leaderboard</button>
+        </div>
+      </div>
+
+      <!-- How to play modal -->
+      <div id="modal-howto" class="modal hidden">
+        <div class="modal-panel panel-glow">
+          <button class="modal-close" data-close aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+          <h2 class="font-display modal-title">How to Play</h2>
+          <div class="step-list">
+            <div class="step">
+              <span class="step-icon">⭐</span>
+              <div><div class="font-display step-label" style="color:#facc15">Golden Star</div>
+              <div class="step-desc">Click it to earn +1 point. It jumps to a new spot every time.</div></div>
+            </div>
+            <div class="step">
+              <span class="step-icon">🌸</span>
+              <div><div class="font-display step-label" style="color:#f472b6">Pink Star</div>
+              <div class="step-desc">Rare bonus! Catch it within 3.5s for +5 seconds extra time.</div></div>
+            </div>
+            <div class="step">
+              <span class="step-icon">⏱️</span>
+              <div><div class="font-display step-label" style="color:#c084fc">Miss the Pink Star</div>
+              <div class="step-desc">If the pink star disappears before you catch it, you lose 1 second.</div></div>
+            </div>
+            <div class="step">
+              <span class="step-icon">🏆</span>
+              <div><div class="font-display step-label" style="color:#6ee7b7">Score Big</div>
+              <div class="step-desc">You have 30 seconds. Catch as many stars as you can!</div></div>
+            </div>
+          </div>
+          <button class="font-display modal-btn btn-glow" data-close
+            style="background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff">Got it!</button>
+        </div>
+      </div>
+
+      <!-- Leaderboard modal -->
+      <div id="modal-lb" class="modal hidden">
+        <div class="modal-panel panel-glow">
+          <button class="modal-close" data-close aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+          <h2 class="font-display modal-title">Leaderboard</h2>
+          <div id="lb-content"></div>
+          <button class="font-display modal-btn btn-glow" data-close
+            style="background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
